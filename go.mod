@@ -1,4 +1,4 @@
-module github.com/mevdschee/otp4win
+module github.com/maussoft/otp4win
 
 go 1.27.3
 

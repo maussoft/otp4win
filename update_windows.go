@@ -81,7 +81,7 @@ func (me *app) offerUpdate(dlg *ui.Modal, lnk *ui.SysLink, r release) {
 			"This copy is not installed, so it cannot update itself. Open the download page?", r.Version, version)
 		if ret, _ := h.MessageBox(msg, "Update available", co.MB_YESNO|co.MB_ICONINFORMATION); ret == co.ID_YES {
 			_ = windows.ShellExecute(windows.Handle(h), windows.StringToUTF16Ptr("open"),
-				windows.StringToUTF16Ptr("https://github.com/mevdschee/otp4win/releases/latest"), nil, nil, windows.SW_SHOWNORMAL)
+				windows.StringToUTF16Ptr("https://github.com/maussoft/otp4win/releases/latest"), nil, nil, windows.SW_SHOWNORMAL)
 		}
 		return
 	}

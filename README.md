@@ -52,7 +52,7 @@ cannot be added by scanning a QR code.
 ## Install
 
 Download `otp4win-<version>-amd64.msi` from the
-[releases](https://github.com/mevdschee/otp4win/releases) and run it. It
+[releases](https://github.com/maussoft/otp4win/releases) and run it. It
 installs `otp4win.exe` in `%LOCALAPPDATA%\Programs\otp4win` and adds an
 "otp4win" shortcut to the Start menu. It installs for the current user only,
 so it does not need admin rights. Newer versions replace older ones. The

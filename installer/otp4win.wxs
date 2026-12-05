@@ -16,7 +16,7 @@
 
     <Icon Id="otp4win.ico" SourceFile="$(var.IconPath)"/>
     <Property Id="ARPPRODUCTICON" Value="otp4win.ico"/>
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/mevdschee/otp4win"/>
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/maussoft/otp4win"/>
 
     <Directory Id="TARGETDIR" Name="SourceDir">
       <Directory Id="LocalAppDataFolder">
