@@ -7,7 +7,7 @@
 -->
 <Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
   <Product Id="*" Name="otp4win" Language="1033" Version="$(var.Version)"
-           Manufacturer="Maurits van der Schee" UpgradeCode="B98ED2DC-166B-4927-BB2A-65DC6A99A5A2">
+           Manufacturer="Maussoft B.V." UpgradeCode="B98ED2DC-166B-4927-BB2A-65DC6A99A5A2">
     <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser"
              Description="otp4win $(var.Version)" Comments="TOTP client for Windows"/>
     <Media Id="1" Cabinet="otp4win.cab" EmbedCab="yes"/>
