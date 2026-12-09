@@ -3,6 +3,7 @@ package main
 import (
 	"slices"
 
+	"github.com/maussoft/otp4win/internal/update"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
@@ -66,13 +67,15 @@ func showSettings(a *app) {
 	chkNulls := check("&Empty values first", 200, p.NullsFirst)
 	chkReversed := check("&Reverse sort order", 226, p.Reversed)
 
-	group("Updates", 260, 0)
+	group("About", 260, 0)
 	// Not LWS_TRANSPARENT: the link paints the WM_CTLCOLORSTATIC brush.
 	lnkUpdates := ui.NewSysLink(wnd, ui.OptsSysLink().
-		Text(linkText).Position(ui.Dpi(24, 284)).Size(ui.Dpi(w-48, 20)))
-	versionText := "Development build"
-	if version != "" {
-		versionText = "Version " + version
+		Text("<a>Check for updates...</a>").Position(ui.Dpi(24, 284)).Size(ui.Dpi((w-48)/2, 20)))
+	lnkAbout := ui.NewSysLink(wnd, ui.OptsSysLink().
+		Text("<a>About "+appName+"</a>").Position(ui.Dpi(24+(w-48)/2, 284)).Size(ui.Dpi((w-48)/2, 20)))
+	versionText := "Version " + version
+	if !update.IsRelease(version) {
+		versionText = "Development build (" + version + ")"
 	}
 	ui.NewStatic(wnd, ui.OptsStatic().
 		Text(versionText).
@@ -132,7 +135,8 @@ func showSettings(a *app) {
 		a.prefs.NullsFirst = chkNulls.IsChecked()
 		apply()
 	})
-	lnkUpdates.On().NmClick(func(_ *win.NMLINK) { a.checkForUpdates(wnd, lnkUpdates) })
+	lnkUpdates.On().NmClick(func(_ *win.NMLINK) { a.checkForUpdates(wnd) })
+	lnkAbout.On().NmClick(func(_ *win.NMLINK) { a.showAbout(wnd) })
 	chkReversed.On().BnClicked(func() {
 		a.prefs.Reversed = chkReversed.IsChecked()
 		apply()

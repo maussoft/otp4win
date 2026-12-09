@@ -93,9 +93,11 @@ next to it. Your codes never leave your computer.
 
 Settings has a "Check for updates" link that asks GitHub for the latest
 release. When a newer version is available it offers to download the MSI and
-install it; otp4win closes while the installer runs. A portable copy offers the
-download page instead. Nothing is checked automatically, so this is the only
-network access and only happens when you click the link.
+install it; otp4win closes while the installer runs and starts again when it is
+done. The MSI is only installed when its SHA-256 is the one in the release's
+SHA256SUMS and it is signed by Maussoft B.V. A portable copy offers the download page instead. Nothing is checked
+automatically, so this is the only network access and only happens when you
+click the link. Next to it, "About otp4win" shows the version and the licence.
 
 ## Build (on Linux)
 
