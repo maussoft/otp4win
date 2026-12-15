@@ -7,12 +7,15 @@ package main
 
 import (
 	"fmt"
+	"log/slog"
 	"runtime"
 	"strings"
 	"time"
 	"unicode/utf16"
 	"unsafe"
 
+	"github.com/maussoft/otp4win/internal/diag"
+	"github.com/maussoft/otp4win/internal/update"
 	"github.com/rodrigocfd/windigo/co"
 	"github.com/rodrigocfd/windigo/ui"
 	"github.com/rodrigocfd/windigo/win"
@@ -46,6 +49,7 @@ type app struct {
 
 func main() {
 	runtime.LockOSThread() // Windows GUI is single-threaded
+	diag.Start("otp4win", version, update.Verify)
 
 	const w, h = 380, 540
 	wnd := ui.NewMain(
@@ -94,6 +98,7 @@ func main() {
 	)
 	me.events()
 	wnd.RunAsMain()
+	diag.Exit(0)
 }
 
 func (me *app) events() {
@@ -412,5 +417,6 @@ func (me *app) clipboardText() string {
 }
 
 func (me *app) showError(msg string, err error) {
+	slog.Error(msg, "err", err)
 	me.wnd.Hwnd().MessageBox(msg+":\n"+err.Error(), "otp4win", co.MB_ICONERROR)
 }

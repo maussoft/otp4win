@@ -89,6 +89,10 @@ Codes are saved in `%APPDATA%\otp4win\accounts.dat`, encrypted with DPAPI so
 only the current Windows user can read them. Settings are in `settings.json`
 next to it. Your codes never leave your computer.
 
+otp4win keeps no log. When you record a problem in bugs4win, otp4win sends to
+it what you do and what it does, with pictures of its windows, until you stop the
+recording. What you type in password boxes is left out.
+
 ## Updates
 
 Settings has a "Check for updates" link that asks GitHub for the latest
