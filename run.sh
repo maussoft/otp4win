@@ -6,6 +6,7 @@
 # Cross compiles otp4win.exe for Windows and runs it with Wine:
 #
 #   ./run.sh
+#   ./run.sh --demo     # made up accounts, for screenshots
 #
 # Wine keeps its own %APPDATA%, so the codes and settings are stored in
 # ~/.wine/drive_c/users/$USER/AppData/Roaming/otp4win.

@@ -126,6 +126,11 @@ it before building (`go generate` needs `~/go/bin` in your `PATH`):
 `run.sh` checks that `go`, `go-winres` and `wine` are installed, builds
 `otp4win.exe` and runs it with Wine (`sudo apt install wine`). Wine has its own
 `%APPDATA%`, so the codes you add there are kept apart from a real install.
+`./run.sh --demo` shows accounts that are made up, for screenshots: the settings
+are the defaults, and nothing is read or saved.
+
+`./screenshot.sh` makes the picture in this readme, with `--demo`
+in Wine and the title bar of Windows 11 drawn around it.
 
 ## Release
 

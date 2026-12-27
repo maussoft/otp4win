@@ -8,6 +8,7 @@ package main
 import (
 	"fmt"
 	"log/slog"
+	"os"
 	"runtime"
 	"strings"
 	"time"
@@ -39,6 +40,7 @@ type app struct {
 
 	accounts []Account
 	prefs    Preferences
+	demo     bool // made-up accounts, and nothing is kept
 	rows     []Row
 	query    string
 
@@ -63,6 +65,12 @@ func main() {
 			Style(co.WS_OVERLAPPEDWINDOW | co.WS_CLIPCHILDREN | co.WS_VISIBLE),
 	)
 	me := &app{wnd: wnd}
+	for _, arg := range os.Args[1:] {
+		switch strings.ToLower(arg) {
+		case "--demo", "/demo":
+			me.demo = true
+		}
+	}
 	// Standard control sizes: edits 23 px and buttons 88x26 px high (at
 	// 96 DPI), with 12 px margins and 8 px spacing.
 	const margin, gap, btnW, btnH, editH = 12, 8, 88, 26, 23
@@ -103,15 +111,23 @@ func main() {
 
 func (me *app) events() {
 	me.wnd.On().WmCreate(func(_ ui.WmCreate) int {
-		me.prefs = loadPreferences()
+		if me.demo {
+			me.prefs = defaultPreferences()
+		} else {
+			me.prefs = loadPreferences()
+		}
 		me.applyTheme()
 		me.txtSearch.Hwnd().SendMessage(co.EM_SETCUEBANNER, 1,
 			win.LPARAM(unsafe.Pointer(&wstr.EncodeToSlice("Search...")[0])))
-		accounts, err := loadAccounts()
-		if err != nil {
-			me.showError("Could not load saved codes", err)
+		if me.demo {
+			me.accounts = demoAccounts()
+		} else {
+			accounts, err := loadAccounts()
+			if err != nil {
+				me.showError("Could not load saved codes", err)
+			}
+			me.accounts = accounts
 		}
-		me.accounts = accounts
 		me.refresh()
 		me.wnd.Hwnd().SetTimer(timerTick, tickInterval)
 		me.list.hwnd().SetFocus()
@@ -229,12 +245,18 @@ func (me *app) refresh() {
 }
 
 func (me *app) save() {
+	if me.demo {
+		return
+	}
 	if err := saveAccounts(me.accounts); err != nil {
 		me.showError("Could not save codes", err)
 	}
 }
 
 func (me *app) savePrefs() {
+	if me.demo {
+		return
+	}
 	if err := savePreferences(me.prefs); err != nil {
 		me.showError("Could not save settings", err)
 	}
