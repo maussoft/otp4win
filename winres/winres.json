@@ -38,16 +38,16 @@
     "#1": {
       "0000": {
         "fixed": {
-          "file_version": "0.3.17.15",
-          "product_version": "0.3.17.15"
+          "file_version": "0.3.18.16",
+          "product_version": "0.3.18.16"
         },
         "info": {
           "0409": {
             "FileDescription": "otp4win",
-            "FileVersion": "0.3.17",
+            "FileVersion": "0.3.18",
             "OriginalFilename": "otp4win.exe",
             "ProductName": "otp4win",
-            "ProductVersion": "0.3.17"
+            "ProductVersion": "0.3.18"
           }
         }
       }
