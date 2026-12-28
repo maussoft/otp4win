@@ -11,6 +11,7 @@ import (
 	"os"
 	"runtime"
 	"strings"
+	"syscall"
 	"time"
 	"unicode/utf16"
 	"unsafe"
@@ -62,7 +63,8 @@ func main() {
 			ClassIconId(iconId).
 			ClassBrush(win.HBRUSH(0)).
 			AccelTable(accelerators()).
-			Style(co.WS_OVERLAPPEDWINDOW | co.WS_CLIPCHILDREN | co.WS_VISIBLE),
+			CmdShow(showCommand()).
+			Style(co.WS_OVERLAPPEDWINDOW | co.WS_CLIPCHILDREN),
 	)
 	me := &app{wnd: wnd}
 	for _, arg := range os.Args[1:] {
@@ -109,8 +111,32 @@ func main() {
 	diag.Exit(0)
 }
 
+// showCommand tells how the window appears: normal, unless a shortcut asks
+// for minimized or maximized. Started by the installer (/installed, see
+// installer/otp4win.wxs) it is always normal.
+func showCommand() co.SW {
+	for _, arg := range os.Args[1:] {
+		if strings.EqualFold(arg, "/installed") || strings.EqualFold(arg, "--installed") {
+			return co.SW_SHOWNORMAL
+		}
+	}
+	var si syscall.StartupInfo
+	if syscall.GetStartupInfo(&si) == nil && si.Flags&1 != 0 { // STARTF_USESHOWWINDOW
+		switch co.SW(si.ShowWindow) {
+		case co.SW_SHOWMINIMIZED, co.SW_SHOWMAXIMIZED, co.SW_MINIMIZE, co.SW_SHOWMINNOACTIVE:
+			return co.SW(si.ShowWindow)
+		}
+	}
+	return co.SW_SHOWNORMAL
+}
+
 func (me *app) events() {
 	me.wnd.On().WmCreate(func(_ ui.WmCreate) int {
+		// The first ShowWindow of the process takes the show command of
+		// whoever started it, not the one given: after an update msiexec
+		// started the program minimized. This call takes that first turn,
+		// so showCommand decides.
+		me.wnd.Hwnd().ShowWindow(co.SW_HIDE)
 		if me.demo {
 			me.prefs = defaultPreferences()
 		} else {
