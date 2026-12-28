@@ -35,7 +35,26 @@ var (
 	aboutProcGetSysColor    = aboutUser32.NewProc("GetSysColor")
 	aboutProcLoadCursor     = aboutUser32.NewProc("LoadCursorW")
 	aboutProcSetCursor      = aboutUser32.NewProc("SetCursor")
+
+	aboutProcLoadIconWithScaleDown = windows.NewLazySystemDLL("comctl32.dll").NewProc("LoadIconWithScaleDown")
 )
+
+// aboutLoadIcon loads icon resource id at size by size pixels, scaled down
+// from the largest image in the icon (256 px). LoadImage would take the
+// nearest image instead, the 48 px one for the About window, and scale it up.
+// Without LoadIconWithScaleDown (Common Controls 6) it loads the 256 px image
+// as it is, which DrawIconEx then draws smaller.
+func aboutLoadIcon(hInst, id uintptr, size int) uintptr {
+	if aboutProcLoadIconWithScaleDown.Find() == nil {
+		var icon uintptr
+		hr, _, _ := aboutProcLoadIconWithScaleDown.Call(hInst, id, uintptr(size), uintptr(size), uintptr(unsafe.Pointer(&icon)))
+		if hr == 0 && icon != 0 {
+			return icon
+		}
+	}
+	icon, _, _ := aboutProcLoadImage.Call(hInst, id, 1, 256, 256, 0) // IMAGE_ICON
+	return icon
+}
 
 // aboutLogFont is LOGFONTW.
 type aboutLogFont struct {
@@ -85,8 +104,7 @@ func showAboutWindow(owner ui.Parent, modal func(opts *ui.VarOptsModal) *ui.Moda
 
 	iconSize := ui.DpiX(72)
 	hInst, _ := owner.Hwnd().HInstance()
-	icon, _, _ := aboutProcLoadImage.Call(uintptr(hInst), uintptr(iconID), 1, // IMAGE_ICON
-		uintptr(iconSize), uintptr(iconSize), 0)
+	icon := aboutLoadIcon(uintptr(hInst), uintptr(iconID), iconSize)
 	var titleFont, normalFont uintptr
 	wnd.On().WmCreate(func(_ ui.WmCreate) int {
 		// The title in the font of the other text, twice as big and bold.
